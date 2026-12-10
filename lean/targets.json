@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-004256-32BF-QiuFredkinEntanglingPower",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A,B,C,D$ be qubits, and let $S_2$ be the SWAP gate on two qubits, defined by $S_2|c,d\\rangle=|d,c\\rangle$. The four-qubit Fredkin gate is\n$$\nF_4=(|00\\rangle\\langle00|+|01\\rangle\\langle01|+|10\\rangle\\langle10|)_{AB}\\otimes I_{CD}\n+|11\\rangle\\langle11|_{AB}\\otimes(S_2)_{CD}.\n$$\nFor each $X\\in\\{A,B,C,D\\}$, attach a finite-dimensional local auxiliary system $R_X$ and choose a unit vector $|\\psi_X\\rangle\\in\\mathcal H_X\\otimes\\mathcal H_{R_X}$. Write\n$$\n|\\Phi\\rangle=(F_4\\otimes I_R)(|\\psi_A\\rangle\\otimes|\\psi_B\\rangle\\otimes|\\psi_C\\rangle\\otimes|\\psi_D\\rangle),\n\\qquad\n\\rho_{AD}=\\operatorname{Tr}_{BR_BCR_C}(|\\Phi\\rangle\\langle\\Phi|),\n$$\nwhere $I_R$ is the identity on all auxiliary systems. Thus $\\rho_{AD}$ is the reduced state on $AR_ADR_D$. Let $S(\\rho)=-\\operatorname{Tr}(\\rho\\log_2\\rho)$, with $0\\log_2 0=0$. Define the entanglement generation across this bipartition by\n$$\nK_{AD:BC}(F_4)=\\sup_{\\{R_X,\\psi_X\\}} S(\\rho_{AD}),\n$$\nwhere the supremum ranges over all these finite-dimensional auxiliary systems and unit vectors. The paper obtains $2\\le K_{AD:BC}(F_4)\\le\\log_2 5$.\n\nProve or disprove Conjecture 21.\n$$\nK_{AD:BC}(F_4)=2.\n$$\nThe value is measured in ebits.",
+          "title": "Qiu–Song–Chen conjecture on entanglement generation of the four-qubit Fredkin gate across AD:BC",
+          "value": "The conjecture asks whether the last bipartition of the four-qubit Fredkin gate can generate more than two ebits. The other symmetry classes of bipartitions have entanglement generation at most two ebits, so the proposed equality would determine the gate's multipartite entangling power."
+        },
+        "zh": {
+          "statement": "设 $A,B,C,D$ 为量子比特，$S_2$ 为两量子比特交换门，满足 $S_2|c,d\\rangle=|d,c\\rangle$。四量子比特 Fredkin 门定义为\n$$\nF_4=(|00\\rangle\\langle00|+|01\\rangle\\langle01|+|10\\rangle\\langle10|)_{AB}\\otimes I_{CD}\n+|11\\rangle\\langle11|_{AB}\\otimes(S_2)_{CD}.\n$$\n对于每个 $X\\in\\{A,B,C,D\\}$，引入有限维局部辅助系统 $R_X$，并任取单位向量 $|\\psi_X\\rangle\\in\\mathcal H_X\\otimes\\mathcal H_{R_X}$。记\n$$\n|\\Phi\\rangle=(F_4\\otimes I_R)(|\\psi_A\\rangle\\otimes|\\psi_B\\rangle\\otimes|\\psi_C\\rangle\\otimes|\\psi_D\\rangle),\n\\qquad\n\\rho_{AD}=\\operatorname{Tr}_{BR_BCR_C}(|\\Phi\\rangle\\langle\\Phi|),\n$$\n其中 $I_R$ 为所有辅助系统上的恒等算符，$\\rho_{AD}$ 为 $AR_ADR_D$ 上的约化态。令 $S(\\rho)=-\\operatorname{Tr}(\\rho\\log_2\\rho)$，约定 $0\\log_2 0=0$。定义该二分割下的纠缠生成量\n$$\nK_{AD:BC}(F_4)=\\sup_{\\{R_X,\\psi_X\\}} S(\\rho_{AD}),\n$$\n其中上确界遍及上述所有有限维辅助系统与单位向量。论文给出 $2\\le K_{AD:BC}(F_4)\\le\\log_2 5$。\n\n证明或否证猜想 21。\n$$\nK_{AD:BC}(F_4)=2.\n$$\n纠缠量以 ebit 为单位。",
+          "title": "Qiu–Song–Chen 四量子比特 Fredkin 门在 AD:BC 二分割下的纠缠生成猜想",
+          "value": "该猜想判定四量子比特 Fredkin 门的这一二分割能否产生超过 2 ebit 的纠缠。其他对称类型的二分割至多生成 2 ebit 的纠缠，因此该等式若成立，就可以确定该门的多方纠缠能力。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xinyu Qiu",
+          "Zhiwei Song",
+          "Lin Chen"
+        ],
+        "locator": "§V, p. 9, Conjecture 21, following Case 4 of the four-qubit Fredkin gate analysis. Entanglement generation and the local auxiliary systems are defined in §II, p. 2, and §III A, Definition 4, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Qiu, Song and Chen proposed the equality in Conjecture 21 of arXiv:2410.15253v1 and established the interval from 2 to log_2 5 in Case 4. TrureTuring later formally refuted that equality for the full AD:BC bipartition with local auxiliary systems in D5.S3.Quantum.Entanglement.FredkinEntanglingPowerRefutation.result at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+        "revision": "b4f2ed8939457ef2be6e7eae41b1869ae6a6fb71",
+        "sha256": "b130b8705d0f9dc235c3ec6914308208cbf0f6cdb083f665d2a3de52631aee18"
+      },
+      "state": "preparing",
+      "target_digest": "4263f5eadd37986e9474aff89df6b61102f9cfb8068c44d11e38f0e973005a9d"
+    }
+  }
 }
