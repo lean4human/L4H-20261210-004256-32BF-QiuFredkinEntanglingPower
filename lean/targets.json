@@ -24,6 +24,30 @@
           "value": "该猜想判定四量子比特 Fredkin 门的这一二分割能否产生超过 2 ebit 的纠缠。其他对称类型的二分割至多生成 2 ebit 的纠缠，因此该等式若成立，就可以确定该门的多方纠缠能力。"
         }
       },
+      "review": {
+        "boundary_cases": "The normalization excludes d equal to zero. A local auxiliary dimension of one includes the unassisted factor, and zero eigenvalues contribute zero to entropy.",
+        "correspondence": {
+          "conclusion": "The real supremum of all generated entropies across the fixed bipartition equals two ebits.",
+          "correspondence": "The gate matrix, finite auxiliary and amplitude witnesses, pure output projector, partial trace and logarithm conversion realize the frozen formulas.",
+          "definitions": "Section II defines the reduced-state entropy. Definition 4 in §III A supplies the product-state domain, and §V gives the F4 controlled swap and its AD:BC cut.",
+          "hypotheses": "Four complex qubits carry arbitrary positive finite local auxiliary dimensions, and each local factor of the product input is a unit vector.",
+          "reviewer": "site-review-eDVqAHNo-zEF4W8BbXcodHbGOTmo94phjngvNgHaYcQ",
+          "scope": "The target is the first equality in Conjecture 21. The paper derives the gate-wide consequence using the exact values and symmetry of the other cuts.",
+          "source_statement": "ArXiv:2410.15253v1, §V, p. 9, Conjecture 21 gives the AD:BC entanglement generation of F4 as two ebits."
+        },
+        "dependencies": "The frozen target imports Mathlib. The independent proof citation uses the pinned TrureTuring result, whose density state, projected right marginal and entropy definitions agree with the target.",
+        "domains": "The local index types are Fin 2 times Fin d over complex amplitudes. The resulting entropies and their supremum are real numbers.",
+        "evidence": {
+          "audit_sha256": "ae8f01d80fa196f94378bcd61afd1258cc155d22b291d08d9f4ec1d27292ca26",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e2e16347deb77afcea9403adf3fd9309d1463e31cc1ea6c2dfb4906f8f5145ae"
+        },
+        "nonvacuity": "An all-zero computational basis product with trivial auxiliaries has a normalized output of entropy zero. Case 4 gives both a two-ebit input and the upper bound.",
+        "preparer": "site-publication-b4f2ed8939457ef2be6e7eae41b1869ae6a6fb71",
+        "reviewer": "site-review-eDVqAHNo-zEF4W8BbXcodHbGOTmo94phjngvNgHaYcQ",
+        "source_sha256": "b130b8705d0f9dc235c3ec6914308208cbf0f6cdb083f665d2a3de52631aee18",
+        "target_digest": "4263f5eadd37986e9474aff89df6b61102f9cfb8068c44d11e38f0e973005a9d"
+      },
       "source": {
         "authors": [
           "Xinyu Qiu",
@@ -36,7 +60,7 @@
         "revision": "b4f2ed8939457ef2be6e7eae41b1869ae6a6fb71",
         "sha256": "b130b8705d0f9dc235c3ec6914308208cbf0f6cdb083f665d2a3de52631aee18"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4263f5eadd37986e9474aff89df6b61102f9cfb8068c44d11e38f0e973005a9d"
     }
   }
