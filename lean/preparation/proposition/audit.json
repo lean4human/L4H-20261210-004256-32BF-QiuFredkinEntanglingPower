@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "SWAP fixes the equal-bit basis states and interchanges the two unequal-bit basis states in the 11 sector.",
+      "clause": "fredkin-gate",
+      "conclusion": "The CD action is the identity on the AB basis sectors 00, 01 and 10, and SWAP on the AB sector 11.",
+      "definitions": "The swap is the permutation of the last two bits. The four orthogonal single-entry AB projectors give the controlled operator in §V.",
+      "dependencies": "Target.lean uses Mathlib computational-basis matrices, the product-commutation equivalence and the Kronecker product.",
+      "hypotheses": "The physical space is the tensor product of two control qubits and two target qubits, in the order AB then CD.",
+      "nonvacuity": "The AB projectors sum to the identity. Each sector acts by a unitary on CD, so the matrix is unitary.",
+      "quantifiers": "The four computational basis bits range independently over Fin 2 in the gate matrix.",
+      "scope_and_credit": "Qiu, Song and Chen give this four-qubit Fredkin matrix at the start of the F4 analysis on page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If any dimension is zero its amplitude space has an empty index set, and its squared norm is zero. Dimension one permits a trivial auxiliary system.",
+      "clause": "local-input-domain",
+      "conclusion": "These existential witnesses generate precisely the possible values from normalized product inputs in Definition 4.",
+      "definitions": "Each amplitude function is indexed by Fin 2 times Fin d and represents a local pure state on the physical qubit and its auxiliary system.",
+      "dependencies": "The domain and normalization use QiuFredkin.Party, the conjugate of a function and the finite complex dot product.",
+      "hypotheses": "The four conjugate dot products each equal one. Their tensor product is the input to the physical gate.",
+      "nonvacuity": "Set all four dimensions to one and choose the computational zero vector of norm one for each party.",
+      "quantifiers": "For each entropy value the witnesses range independently over four natural dimensions and four complex amplitude functions.",
+      "scope_and_credit": "Definition 4 quantifies over local product inputs. Each auxiliary factor stays with its physical party in the AD:BC division.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct local dimensions are permitted because only physical indices are summed by the gate. Auxiliary indices remain fixed in their original parties.",
+      "clause": "output-projector",
+      "conclusion": "The density entries fix the joint state uniquely as the output ket times its bra with complex conjugation in the second index.",
+      "definitions": "QiuFredkin.output contracts the gate entries with the four input amplitudes while carrying each auxiliary index unchanged.",
+      "dependencies": "The clause uses the output function and the positive trace-one CStarMatrix subtype. Its matrix-entry constraint is the outer product.",
+      "hypotheses": "As the gate is unitary and the local inputs are normalized, the joint output is a unit vector and its outer product is positive with trace one.",
+      "nonvacuity": "Applying the identity control sector to the all-zero product input gives a normalized output and its rank-one density state.",
+      "quantifiers": "The output sums over every physical input basis label. The equality for the density matrix holds at every pair of joint output indices.",
+      "scope_and_credit": "The frozen output formula makes explicit the physical-gate action on the local product in Definition 4, including the identity on auxiliaries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit-dimensional auxiliaries contribute a single basis value to the partial trace and give the same physical marginal.",
+      "clause": "right-partial-trace",
+      "conclusion": "The reduced matrix keeps A, R_A, D and R_D. Its entries are the partial trace over B, R_B, C and R_C.",
+      "definitions": "The output index is ordered as (A with R_A, D with R_D) followed by (B with R_B, C with R_C).",
+      "dependencies": "The finite sum in partialTraceRight has the same matrix value as marginalRight at the fixed upstream revision.",
+      "hypotheses": "The joint argument comes from the normalized pure output density state and its partial trace is a reduced density state.",
+      "nonvacuity": "At the all-zero product input the right trace leaves the rank-one projector onto the all-zero vector on the left.",
+      "quantifiers": "For each retained index pair the same right-side basis index is summed over all B, R_B, C and R_C labels.",
+      "scope_and_credit": "Section II defines pure-state entanglement by a reduced-state entropy, and Case 4 supplies the AD:BC cut.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero eigenvalue contributes zero. A rank-one reduced state has one eigenvalue equal to one and all other eigenvalues zero.",
+      "clause": "entropy-in-ebits",
+      "conclusion": "Dividing the natural-log trace entropy by Real.log 2 gives the base-two von Neumann entropy in ebits.",
+      "definitions": "The negative real trace with the functional calculus logarithm gives the sum of negative eigenvalue times natural log eigenvalue.",
+      "dependencies": "The target uses Mathlib matrix functional calculus. The pinned upstream vonNeumannEntropy has the same trace expression on the projected matrix.",
+      "hypotheses": "The reduced matrix is positive semidefinite of trace one. Real.log 2 is positive and supplies the conversion to bits.",
+      "nonvacuity": "The all-zero product example has entropy zero, and Case 4 exhibits a normalized input with entropy two.",
+      "quantifiers": "The entropy expression is evaluated on the reduced matrix of each admissible local tuple of dimensions and states.",
+      "scope_and_credit": "Section II identifies the entropy measure and Case 4 writes its bounds in ebits with logarithms in base two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entropy-two input certifies the lower bound even if the supremum is higher. The upper bound applies to all admissible auxiliary dimensions.",
+      "clause": "supremum",
+      "conclusion": "The supremum gives the fixed-cut quantity K_AD:BC(F4). The interval in the frozen statement records the previously established Case 4 bounds.",
+      "definitions": "QiuFredkin.entanglementGeneration takes the real least upper bound of QiuFredkin.generatedEntanglement.",
+      "dependencies": "The definition uses the real sSup on the complete generated-value set. The source bounds justify its ordinary mathematical interpretation.",
+      "hypotheses": "The all-zero input gives a member and the operator Schmidt rank five in Case 4 bounds the set above by log base two of five.",
+      "nonvacuity": "There is a normalized basis input and an upper bound from the finite Schmidt rank, so this is the ordinary supremum of a nonempty bounded set.",
+      "quantifiers": "Every entropy obtainable from any four finite local dimensions and any normalized local input tuple contributes to the same set.",
+      "scope_and_credit": "Definition 4 takes a supremum for each cut and an outer maximum over divisions. Case 4 records the fixed-cut interval used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Case 4 already gives the lower bound of two. The symmetry K_AC:BD(F4) = K_AD:BC(F4) gives the same value for the other cross cut.",
+      "clause": "conjecture-21",
+      "conclusion": "The right side is exactly two ebits as asserted in the first sentence of Conjecture 21.",
+      "definitions": "The left side is the generated entanglement for the four-qubit gate across AD:BC as defined in the preceding clauses.",
+      "dependencies": "The target uses the fixed-cut supremum definition. The separately cited TrureTuring theorem has type negation of the same equality.",
+      "hypotheses": "The input restrictions are built into the generated values and the conjecture has no further premise.",
+      "nonvacuity": "The source constructs an admissible input attaining two ebits, and Case 4 supplies the finite upper bound.",
+      "quantifiers": "The registered proposition is one equality of real numbers after the supremum over the full local input domain.",
+      "scope_and_credit": "Qiu, Song and Chen posed the conjecture in arXiv:2410.15253v1. The all-cuts statement follows from the other cases and the symmetry in Case 4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e2e16347deb77afcea9403adf3fd9309d1463e31cc1ea6c2dfb4906f8f5145ae",
+  "repository": "lean4human/L4H-20261210-004256-32BF-QiuFredkinEntanglingPower",
+  "reviewer_operation": "site-review-eDVqAHNo-zEF4W8BbXcodHbGOTmo94phjngvNgHaYcQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses account for the Fredkin matrix, the positive finite local auxiliary systems and four normalized pure factors, the auxiliary-identity extension and pure output density, tracing out the BC side, the entropy in ebits, the supremum over all admissible inputs, and the exact equality in Conjecture 21. Section II and Definition 4 supply the input and entropy definitions. Case 4 provides the nonempty bounded interval and the symmetry with AC:BD, and Cases 1 through 3 give the remaining cut values for the consequence stated in the last sentence of the conjecture.",
+  "source_digest": "b130b8705d0f9dc235c3ec6914308208cbf0f6cdb083f665d2a3de52631aee18",
+  "target_id": "proposition"
+}
